@@ -18,7 +18,7 @@ class PostsController extends Controller
     public function index()
     {
         $posts = Post::orderBy('created_at', 'desc')->paginate(25);
-        return view('posts::admin.index', compact('posts'));
+        return view('posts::admin.news.index', compact('posts'));
     }
 
     /**
@@ -26,7 +26,7 @@ class PostsController extends Controller
      */
     public function create()
     {
-        return view('posts::admin.add');
+        return view('posts::admin.news.add');
     }
 
     /**
@@ -34,12 +34,9 @@ class PostsController extends Controller
      */
     public function store(Request $request)
     {
-        $user = Auth::user();
-
+        
         $validator = Validator::make($request->all(), [
             'title' => 'required|string',
-        ],[
-            'title.required'    => 'Title is required',
         ]);
 
         if($validator->fails()){
@@ -75,7 +72,7 @@ class PostsController extends Controller
      */
     public function show($id)
     {
-        return view('posts::admin.show');
+        return view('posts::admin.news.show');
     }
 
     /**
@@ -83,7 +80,7 @@ class PostsController extends Controller
      */
     public function edit($id)
     {
-        return view('posts::admin.edit');
+        return view('posts::admin.news.edit');
     }
 
     /**
