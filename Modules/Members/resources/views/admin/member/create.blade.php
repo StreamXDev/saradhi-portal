@@ -217,7 +217,7 @@
             <div class="col-md-2">
                 <label for="governorate" class="form-label">Governorate <span class="asterisk">*</span></label>
                 <div class="control-col">
-                    <select name="governorate" id="governorate" class="form-control @error('governorate') is-invalid @enderror">
+                    <select name="governorate" id="governorate" class="form-select @error('governorate') is-invalid @enderror">
                         <option value="">Select</option>
                         <option value="ahmadi" @selected(old('governorate') == 'ahmadi')>Ahmadi</option>
                         <option value="farvaniya" @selected(old('governorate') == 'farvaniya')>Farvaniya</option>
@@ -458,7 +458,6 @@
 
         verificationInput.on('click', function(){
             var v = $(this).val();
-            console.log(v)
             if(v == 'yes'){
                 verification = true;
                 handleMID(false, false, false);
