@@ -6,7 +6,7 @@
             <input type="hidden" name="user_id" value="{{ $member->user->id }}">
             <input type="hidden" name="edit_trustee" value="true">
             <div class="modal-header">
-                <h1 class="modal-title fs-5" id="editTrusteeLabel">Edit Trustee Details</h1>
+                <h1 class="modal-title fs-5" id="editTrusteeLabel">Update Trustee Details</h1>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
@@ -40,7 +40,7 @@
                         <div class="control-col">
                             <select name="status" id="status" class="form-select @error('status') is-invalid @enderror">
                                 <option value="active" @selected( $member->trustee->status == 'active' )>Active</option>
-                                <option value="active" @selected( $member->trustee->status == 'active' )>Active</option>
+                                <option value="inactive" @selected( $member->trustee->status == 'inactive' )>Inactive</option>
                                 <option value="terminated" @selected( $member->trustee->status == 'terminated' )>Terminated</option>
                             </select>
                         </div>
