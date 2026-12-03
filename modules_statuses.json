@@ -4,5 +4,6 @@
     "Events": true,
     "Posts": true,
     "Notification": false,
-    "PushNotification": true
+    "PushNotification": true,
+    "Integration": true
 }

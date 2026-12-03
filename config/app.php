@@ -123,4 +123,15 @@ return [
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
 
+    /*
+    |-----------------------------------------------------------------------
+    | New Portal Synchronizing
+    |-----------------------------------------------------------------------
+    | 
+    | If needed to synchronize data with new portal. 
+    */
+    'new_portal' => [
+        'sync' => env('NEW_PORTAL_SYNC'),
+        'url' => env('NEW_PORTAL_URL'),
+    ],
 ];

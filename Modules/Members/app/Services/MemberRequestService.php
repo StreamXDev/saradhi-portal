@@ -3,6 +3,7 @@
 namespace Modules\Members\Services;
 
 use App\Models\User;
+use DomainException;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Modules\Members\Models\Member;
@@ -21,6 +22,8 @@ class MemberRequestService
      * */    
     public function changeStatus(array $data, $loggedAs = null)
     {
+        $this->assertLegacyAdministrationEnabled();
+
         try {
             $loggedUser = $loggedAs ?? Auth::user();
             $active_request = $this->requestRepository->getRequestByIds($data['user_id'], $data['current_status_id']);
@@ -85,6 +88,8 @@ class MemberRequestService
      */
     public function confirmRequest(array $data, $loggedAs = null)
     {
+        $this->assertLegacyAdministrationEnabled();
+
         try {
             $loggedUser = $loggedAs ?? Auth::user();
             $user_id = $data['user_id'];
@@ -130,4 +135,20 @@ class MemberRequestService
             throw new \Exception($exp->getMessage());
         }
     }
+
+    /**
+     * During the transition the new portal is the sole authority for
+     * membership verification, review, approval, rejection and confirmation.
+     * Keep this guard in the service so alternate callers cannot bypass the
+     * route/UI restrictions.
+     */
+    private function assertLegacyAdministrationEnabled(): void
+    {
+        if (config('integration.membership_admin_read_only', true)) {
+            throw new DomainException(
+                'Membership administration has moved to the new Saradhi portal.'
+            );
+        }
+    }
+
 }

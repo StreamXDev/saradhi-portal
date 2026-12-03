@@ -100,19 +100,21 @@ class ProfileController extends BaseController
             $existing_avatar = $user->avatar;
             $new_avatar = $input['avatar'];
             
-            if(isset($input['avatar_mime']) && $input['avatar_mime']){ // if avatar_mime, the avatar file is new
+            $profilePhotoChanged = isset($input['avatar_mime']) && $input['avatar_mime'];
+            if($profilePhotoChanged){ // if avatar_mime, the avatar file is new
                 if(Storage::exists('public/images/'.$existing_avatar)){
                     Storage::delete('public/images/'.$existing_avatar);
                 }
                 $avatarName = 'av'.$user->id.'_'.time().'.'.mime2ext($input['avatar_mime']);
                 Storage::put('public/images/'.$avatarName, base64_decode($input['avatar']));
                 $input['avatar'] = $avatarName;
+                $input['profile_photo_updated_at'] = now();
             }else{
                 $input['avatar'] = basename($input['avatar']);
             }
 
             $user->update(Arr::only($input, [
-                'name','avatar','calling_code','phone'
+                'name','avatar','calling_code','phone','profile_photo_updated_at'
             ]));
             $member->update(Arr::only($input, [
                 'name', 'blood_group', 'gender'
@@ -121,6 +123,42 @@ class ProfileController extends BaseController
                 'whatsapp_code', 'whatsapp', 'emergency_phone_code', 'emergency_phone', 'dob', 'civil_id', 'paci', 'passport_no', 'passport_expiry', 'company', 'profession', 'company_address', 'sndp_branch', 'sndp_branch_number', 'sndp_unit'
             ]));
 
+            // Queue the common profile fields after the legacy records are saved.
+            // Identity-document numbers and proof images remain excluded; profile
+            // photos use the separate timestamped photo event below.
+            try {
+                app(\Modules\Integration\Services\QueueLegacyUserSync::class)->profileUpdated(
+                    $user->fresh(),
+                    [
+                        'phone' => preg_replace('/\s+/', '', (string) $user->calling_code.(string) $user->phone),
+                        'gender' => $member->gender,
+                        'blood_group' => $member->blood_group,
+                        'date_of_birth' => $details->dob ? (string) $details->dob : null,
+                        'whatsapp' => $details->whatsapp,
+                        'whatsapp_calling_code' => $details->whatsapp_code,
+                        'home_contact' => $details->emergency_phone,
+                        'profession' => $details->profession,
+                        'company' => $details->company,
+                        'company_address' => $details->company_address,
+                    ]
+                );
+            } catch (\Throwable $exception) {
+                \Illuminate\Support\Facades\Log::error('Legacy profile sync event could not be queued.', [
+                    'user_id' => $user->id,
+                    'exception' => $exception->getMessage(),
+                ]);
+            }
+
+            if ($profilePhotoChanged) {
+                try {
+                    app(\Modules\Integration\Services\QueueLegacyUserSync::class)->profilePhotoUpdated($user->fresh());
+                } catch (\Throwable $exception) {
+                    \Illuminate\Support\Facades\Log::error('Legacy profile photo sync event could not be queued.', [
+                        'user_id' => $user->id,
+                        'exception' => $exception->getMessage(),
+                    ]);
+                }
+            }
 
             $data = $this->getProfileData();
             return $this->sendResponse($data, 'Profile Updated successfully');

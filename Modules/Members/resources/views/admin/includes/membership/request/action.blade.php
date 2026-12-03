@@ -1,3 +1,6 @@
+@if(config('integration.membership_admin_read_only', true))
+    <span class="text-muted">Membership review and decisions are managed in the new Saradhi portal.</span>
+@else
 @if($current_status->request_status->slug == 'approved' && $request_action->action['slug'] == 'confirm')
     @if(Auth::user()->can('membership_request.confirm'))
         <button class="btn btn-success btn-xs" data-bs-toggle="modal" data-bs-target="#requestConfirmModal">Confirm</button>
@@ -101,3 +104,5 @@
 @endif
 
 
+
+@endif

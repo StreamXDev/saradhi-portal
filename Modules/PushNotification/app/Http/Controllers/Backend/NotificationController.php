@@ -168,11 +168,12 @@ class NotificationController extends Controller
         // 1. Handle the Server Clock Drift
         // Adjust this integer based on how far off your server clock is. 
         // Example: If the token still fails, try changing it to -120 or 60.
-        $offsetSeconds = 120; 
-        $googleTime = time() + $offsetSeconds;
+        $timeCheck = Http::get('https://oauth2.googleapis.com/token');
+        $googleDate = $timeCheck->header('Date');
+        $googleTime = $googleDate ? strtotime($googleDate) : time();
 
         $payload = [
-            'iss' => $credentials['client_email'],
+            'iss' => $credentials['client_email'], 
             'sub' => $credentials['client_email'],
             'aud' => 'https://oauth2.googleapis.com/token',
             'iat' => $googleTime,
@@ -189,7 +190,7 @@ class NotificationController extends Controller
         ]);
 
         if ($tokenResponse->failed()) {
-            \Log::error('FCM OAuth Error: ' . $tokenResponse->body());
+            Log::error('FCM OAuth Error: ' . $tokenResponse->body());
             return ['error' => 'Google Auth failed. Check offset or credentials.'];
         }
 

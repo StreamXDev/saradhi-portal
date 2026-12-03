@@ -18,6 +18,7 @@ use Modules\Events\Models\Event;
 use Modules\Events\Models\EventEnum;
 use Modules\Events\Models\EventParticipant;
 use Modules\Events\Models\EventVolunteer;
+use Modules\Events\Services\EventService;
 use Modules\Members\Models\MemberDetail;
 use Modules\Members\Models\Member;
 use Modules\Members\Models\MemberUnit;
@@ -28,6 +29,11 @@ use function PHPUnit\Framework\isEmpty;
 
 class EventController extends Controller
 {
+    
+    public function __construct(
+        protected EventService $eventService,
+    ){}
+    
     /**
      * Display a listing of the resource.
      */
@@ -112,6 +118,8 @@ class EventController extends Controller
             return Redirect::back()->withErrors($validator)->withInput();       
         }
         
+        $event = $this->eventService->storeEvent($request, $user->id);
+        /*
         $input = $request->all();
 
         if(isset($input['thumb'])){
@@ -151,7 +159,7 @@ class EventController extends Controller
         }
 
         DB::commit();
-
+        */
         return redirect('/admin/events/'.$event->id.'/invitee/add');
     }
 
@@ -192,7 +200,8 @@ class EventController extends Controller
             }   
         }
         foreach($invitees as $key => $invitee){
-            $invitees[$key]['idQr'] = QrCode::size(300)->generate(json_encode(['E'.$event->id.'-I'.$invitee->id]));
+            $qr_code_key = $invitee->qr_code_key ?? json_encode(['E'.$event->id.'-I'.$invitee->id]);
+            $invitees[$key]['idQr'] = QrCode::size(300)->generate($qr_code_key);
         }
 
         if($event->invite_all_members){
@@ -236,7 +245,7 @@ class EventController extends Controller
     public function storeInvitee(Request $request)
     {
         $user = Auth::user();
-        $input = $request->all();
+        
 
         $validator = Validator::make($request->all(), [
             'event_id' => 'required',
@@ -252,6 +261,9 @@ class EventController extends Controller
             return Redirect::back()->withErrors($validator)->withInput();       
         }
 
+        $this->eventService->storeInvitees($request, $user->id);
+        $input = $request->all();
+        /*
         $packs = isset($input['pack']) ? $input['pack'] : 1;
         $bulk = isset($input['bulk']) ? true : false;
         DB::beginTransaction();
@@ -280,7 +292,7 @@ class EventController extends Controller
                 ]);
             }
         }
-
+        */
         DB::commit();
         return redirect('/admin/events/'.$input['event_id'].'/invitees');
     }
@@ -327,6 +339,8 @@ class EventController extends Controller
         DB::beginTransaction();
         if($input['volunteers'] && $input['volunteers'] !== null){
             $volunteers = $input['volunteers'];
+            $this->eventService->storeVolunteers($event->id, $volunteers, $user->id);
+            /*
             foreach($volunteers as $volunteer_user_id){
                 EventVolunteer::create([
                     'event_id' => $event->id,
@@ -335,6 +349,7 @@ class EventController extends Controller
                     'added_on' => now()
                 ]);
             };
+            */
         }
 
         DB::commit();

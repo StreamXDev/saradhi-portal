@@ -8,6 +8,7 @@ use Modules\Members\Http\Controllers\Admin\MembershipController;
 use Modules\Members\Http\Controllers\Admin\TrusteeController;
 use Modules\Members\Http\Controllers\MembersController;
 use Modules\Members\Http\Middleware\VerifyProfileStatus;
+use Spatie\Honeypot\ProtectAgainstSpam;
 
 /*
 |--------------------------------------------------------------------------
@@ -23,7 +24,7 @@ use Modules\Members\Http\Middleware\VerifyProfileStatus;
 Route::prefix('member')->group(function () {
     Route::controller(MembersController::class)->group(function () {
         Route::get('register', 'create');
-        Route::post('register', 'store')->name('member.register');
+        Route::post('register', 'store')->middleware([ProtectAgainstSpam::class, 'throttle:member-register'])->name('member.register');
         Route::get('verify_email_otp', 'createEmailOtpForm')->name('member.verify_email_otp');
         Route::post('verify_email_otp', 'verifyEmailOtp');
         Route::post('resend_email_otp', 'resendEmailOtp')->name('member.resend_email_otp');

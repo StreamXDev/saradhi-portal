@@ -14,10 +14,10 @@ class CivilIdNewApiValidation implements ValidationRule
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
         try {
-            if(!env('NEW_PORTAL_SYNC')){
+            if(!config('app.new_portal.sync')){
                 return;
             }
-            $api = env('NEW_PORTAL_API').'migration/check/civil_id/';
+            $api = config('app.new_portal.url').'migration/check/civil_id/';
             // Replace with your actual remote API location and parameters
             $response = Http::timeout(3)->get($api, [
                 'civil_id' => $value,

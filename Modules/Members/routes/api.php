@@ -61,8 +61,4 @@ Route::middleware(['auth:sanctum', 'verified_email', 'is_admin'])->group(functio
         Route::post('/confirm', 'confirmMembership');
     });
 });
-Route::controller(ApiMembershipController::class)->prefix('member/request')->group(function(){
-    Route::post('/change_status', 'changeStatus');
-    Route::post('/confirm', 'confirmMembership');
-});
 

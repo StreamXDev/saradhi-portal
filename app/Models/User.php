@@ -33,6 +33,7 @@ class User extends Authenticatable implements MustVerifyEmail
         'username',
         'password',
         'avatar',
+        'profile_photo_updated_at',
         'provider_id',
         'provider_name',
         'fcm_token_ios',
@@ -63,6 +64,7 @@ class User extends Authenticatable implements MustVerifyEmail
     {
         return [
             'email_verified_at' => 'datetime',
+            'profile_photo_updated_at' => 'datetime',
             'password' => 'hashed',
         ];
     }
