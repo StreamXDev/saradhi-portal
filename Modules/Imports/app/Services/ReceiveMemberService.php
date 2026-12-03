@@ -25,7 +25,7 @@ class ReceiveMemberService
         protected MemberUnitRepository $unitRepository,
         protected MembershipRequestRepository $requestRepository
     ){
-        $this->api = env('NEW_PORTAL_API').'api/';
+        $this->api = config('app.new_portal.url');
         // Generating access token
         if(!session()->has('transfer_token')){
             $this->login();

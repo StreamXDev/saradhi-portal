@@ -15,7 +15,7 @@ class EventParticipant extends Model
      * The attributes that are mass assignable.
      */
     protected $fillable = [
-        'event_id', 'type', 'user_id', 'dependent_id', 'parent_user_id', 'relation', 'name', 'company', 'designation', 'unit', 'pack_count', 'admit_count', 'admitted', 'admitted_on', 'admitted_by', 'created_by'
+        'nid', 'event_id', 'type', 'user_id', 'dependent_id', 'parent_user_id', 'relation', 'name', 'company', 'designation', 'unit', 'qr_code_key', 'pack_count', 'admit_count', 'admitted', 'admitted_on', 'admitted_by', 'created_by'
     ];
 
     public function event():BelongsTo

@@ -20,6 +20,13 @@ class ApiMembershipController extends BaseController
      */
     public function changeStatus(Request $request)
     {
+        if (config('integration.membership_admin_read_only', true)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Membership administration has moved to the new Saradhi portal.',
+            ], 410);
+        }
+
         $input = $request->all();
         $user = User::where('email', $input['email'])->first();
         $status = $this->requestRepository->getStatusEnumBySlug($input['current_stage']);
@@ -39,6 +46,13 @@ class ApiMembershipController extends BaseController
      */
     public function confirmMembership(Request $request)
     {
+        if (config('integration.membership_admin_read_only', true)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Membership administration has moved to the new Saradhi portal.',
+            ], 410);
+        }
+
         $input = $request->all();
         $user = User::where('email', $input['email'])->first();
         $data = [

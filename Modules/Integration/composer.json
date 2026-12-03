@@ -1,0 +1,15 @@
+{
+    "name": "saradhi/integration",
+    "description": "System-to-system integration module.",
+    "type": "library",
+    "autoload": {
+        "psr-4": {
+            "Modules\\Integration\\": "app/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Modules\\Integration\\Tests\\": "tests/"
+        }
+    }
+}

@@ -60,15 +60,17 @@ class EventController extends BaseController
                             }
                         }
                     }
+                    $qr_code_key = $invitee->qr_code_key ?? json_encode(['E'.$event->id.'-U'.$user->id]);
                 }else{
                     $event->invited = true;
                     if($relations){
+                        // total number of invitees = total number of dependents + primary member
                         $events[$key]['pack'] =  count($relations) + 1;
                     }
-                    // total number of invitees = total number of dependents + primary member
+                    $qr_code_key = Event::generateInternalQrKey($event->id, $user->id);
                 }
             
-                $idQr = QrCode::format('png')->size(300)->generate(json_encode(['E'.$event->id.'-U'.$user->id]));
+                $idQr = QrCode::format('png')->size(300)->generate($qr_code_key);
                 $events[$key]['idQr'] = 'data:image/png;base64, ' . base64_encode($idQr);
                 $events[$key]['idQrBase64'] = base64_encode($idQr);
             }
@@ -87,6 +89,8 @@ class EventController extends BaseController
      */
     public function admitCreate(Request $request)
     {
+        $request->validate(['data' => 'required|string']);
+        $qrKey = $request->data;
         
         $input = $request->all();
         $qrString = preg_replace('/[^A-Za-z0-9\-]/', '', ($input['data']));

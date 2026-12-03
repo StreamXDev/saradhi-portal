@@ -91,13 +91,20 @@ class MembershipController extends Controller
 
     public function changeStatus(Request $request)
     {
+        if (config('integration.membership_admin_read_only', true)) {
+            abort(410, 'Membership administration has moved to the new Saradhi portal.');
+        }
+
         $input = $request->all();
         $this->requestService->changeStatus($input);
         return redirect()->back();
     }
 
     public function confirmMembershipRequest(Request $request){
-        
+        if (config('integration.membership_admin_read_only', true)) {
+            abort(410, 'Membership administration has moved to the new Saradhi portal.');
+        }
+
         $input = $request->all();
         $this->requestService->confirmRequest($input);
 

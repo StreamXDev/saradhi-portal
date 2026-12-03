@@ -8,12 +8,13 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\FcmController;
 use Modules\PushNotification\Http\Controllers\Api\DeviceApiController;
+use Spatie\Honeypot\ProtectAgainstSpam;
 
 Auth::routes(['verify' => true]);
 
 Route::prefix('auth')->group(function(){
     Route::controller(AuthController::class)->group(function(){
-        Route::post('register', 'register');
+        Route::post('register', 'register')->middleware([ProtectAgainstSpam::class, 'throttle:member-register'])->name('member.register');
         Route::post('login', 'login');
         Route::post('social_login', 'socialLogin');
         Route::post('resend_otp', 'resendOtp');

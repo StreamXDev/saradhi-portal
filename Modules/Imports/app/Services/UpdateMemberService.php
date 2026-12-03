@@ -29,7 +29,7 @@ class UpdateMemberService
         protected MemberRepository $memberRepository,
         protected MemberUnitRepository $unitRepository,
     ){
-        $this->api = env('NEW_PORTAL_API').'api/';
+        $this->api = config('app.new_portal.url');
         if(!session()->has('transfer_token')){
             $this->login();
         }

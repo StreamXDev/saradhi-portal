@@ -1,0 +1,11 @@
+{
+    "name": "Integration",
+    "alias": "integration",
+    "description": "Authenticated system-to-system integration endpoints.",
+    "keywords": ["integration", "synchronization"],
+    "priority": 1,
+    "providers": [
+        "Modules\\Integration\\Providers\\IntegrationServiceProvider"
+    ],
+    "files": []
+}

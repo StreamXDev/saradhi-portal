@@ -856,7 +856,16 @@ class MemberController extends Controller
                 $request->avatar->storeAs('public/images',$avatarName);
                 User::where('id', $user_id)->update([
                     'avatar' => $avatarName,
+                    'profile_photo_updated_at' => now(),
                 ]);
+                try {
+                    app(\Modules\Integration\Services\QueueLegacyUserSync::class)->profilePhotoUpdated(User::findOrFail($user_id));
+                } catch (\Throwable $exception) {
+                    \Illuminate\Support\Facades\Log::error('Legacy admin profile photo sync event could not be queued.', [
+                        'user_id' => $user_id,
+                        'exception' => $exception->getMessage(),
+                    ]);
+                }
             }
             if(isset($input['photo_civil_id_front'])){
                 $civil_id_front_name = 'cvf'.$user_id.'_'.time().'.'.$request->photo_civil_id_front->extension(); 
