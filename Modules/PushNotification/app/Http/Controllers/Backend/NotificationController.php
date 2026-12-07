@@ -8,14 +8,12 @@ use Illuminate\Http\Request;
 use Google\Client as GoogleClient;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 use Modules\PushNotification\Models\PnDelivery;
 use Modules\PushNotification\Models\PnDevice;
 use Modules\PushNotification\Models\PnMessage;
 use Firebase\JWT\JWT;
 use Illuminate\Support\Facades\Http;
-use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Log;
 
 class NotificationController extends Controller
@@ -161,9 +159,11 @@ class NotificationController extends Controller
             return [];
         }
 
-        $projectId = env('FIREBASE_PROJECT_NUMBER'); 
-        $credentialsFilePath = Storage::path('json/service-account.json');
-        $credentials = json_decode(File::get($credentialsFilePath), true);
+        //$projectId = env('FIREBASE_PROJECT_NUMBER'); 
+        //$credentialsFilePath = Storage::path('json/service-account.json');
+        //$credentials = json_decode(File::get($credentialsFilePath), true);
+        $projectId = config('firebase.credentials.project_id');
+        $credentials = config('firebase.credentials');
 
         // 1. Handle the Server Clock Drift
         // Adjust this integer based on how far off your server clock is. 
@@ -252,10 +252,17 @@ class NotificationController extends Controller
             ],
         ];
 
+        /*
         $projectId = env('FIREBASE_PROJECT_NUMBER'); 
         $credentialsFilePath = Storage::path('json/service-account.json');
         $client = new GoogleClient();
         $client->setAuthConfig($credentialsFilePath);
+        */
+
+        $projectId = config('firebase.credentials.project_id');
+        $client = new GoogleClient();
+        $client->setAuthConfig(config('firebase.credentials'));
+
         $client->addScope('https://www.googleapis.com/auth/firebase.messaging');
         $client->refreshTokenWithAssertion();
         $token = $client->getAccessToken();
