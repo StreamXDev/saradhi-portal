@@ -39,7 +39,7 @@ class EventService
                 'cover' => isset($input['cover']) ? $input['cover'] : null,
             ]);
             if(isset($input['volunteers']) && $input['volunteers'] !== null){
-                $this->storeVolunteers($event->id, $input['volunteers'], $user_id);
+                $this->storeVolunteers($event, $input['volunteers'], $user_id);
             }
             DB::commit();
             return $event;

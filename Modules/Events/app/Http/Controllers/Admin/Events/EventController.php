@@ -339,7 +339,7 @@ class EventController extends Controller
         DB::beginTransaction();
         if($input['volunteers'] && $input['volunteers'] !== null){
             $volunteers = $input['volunteers'];
-            $this->eventService->storeVolunteers($event->id, $volunteers, $user->id);
+            $this->eventService->storeVolunteers($event, $volunteers, $user->id);
             /*
             foreach($volunteers as $volunteer_user_id){
                 EventVolunteer::create([
