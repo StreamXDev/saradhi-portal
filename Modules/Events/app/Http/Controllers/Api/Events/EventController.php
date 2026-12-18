@@ -94,7 +94,6 @@ class EventController extends BaseController
         
         $input = $request->all();
         $qrString = preg_replace('/[^A-Za-z0-9\-]/', '', ($input['data']));
-        return $this->sendResponse($qrString);
         $qrExplode = explode("-",$qrString);
         $qType = null;
         $event_id = null;
