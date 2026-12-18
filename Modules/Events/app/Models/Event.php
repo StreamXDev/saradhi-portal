@@ -37,7 +37,8 @@ class Event extends Model
             }
         }
 
-        $payload = "EVT-{$eventId}-USR-{$userId}";
+        //$payload = "EVT-{$eventId}-USR-{$userId}";
+        $payload = "E{$eventId}-U{$userId}";
         $appKey = $appKey ?? config('app.key');
         $hash = substr(hash_hmac('sha256', $payload, $appKey), 0, 8);
         
