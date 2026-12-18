@@ -201,7 +201,7 @@ class EventController extends Controller
         }
         foreach($invitees as $key => $invitee){
             //$qr_code_key = $invitee->qr_code_key ?? json_encode(['E'.$event->id.'-I'.$invitee->id]);
-            $qr_code_key = $invitee->qr_code_key ?? ['E'.$event->id.'-I'.$invitee->id];
+            $qr_code_key = json_encode(['E'.$event->id.'-I'.$invitee->id]);
             $invitees[$key]['idQr'] = QrCode::size(300)->generate($qr_code_key);
         }
 

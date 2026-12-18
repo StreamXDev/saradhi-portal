@@ -90,7 +90,7 @@ class EventService
                     'company' => $input['company'],
                     'designation' => $input['designation'],
                     'unit' => $input['unit'],
-                    'qr_code_key' => Str::uuid()->toString(),
+                    //'qr_code_key' => Str::uuid()->toString(),
                     'pack_count' => $packs,
                     'created_by' => $user_id,
                 ]);
@@ -103,7 +103,7 @@ class EventService
                         'company' => $input['company'],
                         'designation' => $input['designation'],
                         'unit' => $input['unit'],
-                        'qr_code_key' => Str::uuid()->toString(),
+                        //'qr_code_key' => Str::uuid()->toString(),
                         'pack_count' => 1,
                         'created_by' => $user_id,
                     ]);
