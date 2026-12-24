@@ -21,10 +21,12 @@ class EventService
             if(isset($request->thumb)){
                 $thumbName = 'event_thumb_'.time().'.'.$request->thumb->extension(); 
                 $request->thumb->storeAs('public/images/events', $thumbName);
+                $input['thumb'] = $thumbName;
             }
             if(isset($request->cover)){
                 $coverName = 'event_cover_'.time().'.'.$request->cover->extension(); 
                 $request->cover->storeAs('public/images/events', $coverName);
+                $input['cover'] = $coverName;
             }
             DB::beginTransaction();
             $event = Event::create([
