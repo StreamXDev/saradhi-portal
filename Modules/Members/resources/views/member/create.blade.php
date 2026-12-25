@@ -9,11 +9,13 @@
 
         @if (count($errors) > 0)
             <div class="alert alert-danger">
-                <strong>Whoops!</strong> There were some problems with your input.<br><br>
+                <strong>Whoops!</strong>
+                There were some problems with your input.
+                <br><br>
                 <ul>
-                @foreach ($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
                 </ul>
             </div>
         @endif
@@ -24,13 +26,13 @@
                 <div class="form-group">
                     <label for="name" class="control-label">Name</label>
                     <div class="col">
-                        <input type="name" name="name" id="name" placeholder="Your Name" class="form-control">
+                        <input type="name" name="name" id="name" placeholder="Your Name" class="form-control" value="{{ old('name') }}">
                     </div>
                 </div>
                 <div class="form-group">
                     <label for="email" class="control-label">Email</label>
                     <div class="col">
-                        <input type="email" name="email" id="email" class="form-control" placeholder="Your Email">
+                        <input type="email" name="email" id="email" class="form-control" placeholder="Your Email" value="{{ old('email') }}">
                     </div>
                 </div>
                 <div class="form-group">

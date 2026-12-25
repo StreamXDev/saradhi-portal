@@ -103,9 +103,12 @@ class MembersController extends Controller
     {
         $validated = $request->validate([
             'name' => 'required|string',
-            'email' => ['required', 'string', 'email', new EmailNewApiValidation],
+            'email' => ['bail', 'required', 'string', 'email', Rule::unique('users', 'email'), new EmailNewApiValidation],
             'password' => ['required', 'confirmed', Password::min(8)->numbers()->letters()->symbols()],
+
             //'g-recaptcha-response' => ['required', new ReCaptcha]
+        ], [
+            'email.unique' => 'This email address is already registered. Please use another email address or log in to your existing account.',
         ]);
         
         $input = $request->all();
